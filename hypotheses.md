@@ -66,9 +66,9 @@ For the 32-block curve, and for both depths on the effective-depth axis:
 
 ## Intervals, and the effective-depth (prediction) test
 
-- **Interval method:** 95% **t interval** on the mean over seeds (the helper is added to
-  `utils.py` as part of the test code). We do not use the seed bootstrap; the bootstrap wording
-  in the old template is replaced by this.
+- **Interval method:** 95% **t interval** on the mean over seeds. The two helpers are `_t_crit`
+  in NB1 §7 for the range check and `paired_t_ci95` in NB2 §8 for the prediction test. We do not
+  use the seed bootstrap; the bootstrap wording in the old template is replaced by this.
 - **Clear difference:** the 95% t interval of the difference between two condition means does not
   include 0.
 - **Prediction test:** put the 32-block seed means on a straight line against log L(1−α²) and
