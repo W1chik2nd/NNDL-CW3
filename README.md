@@ -22,7 +22,8 @@ Can a 32-block residual MLP predict the training loss of a 16-block MLP at the s
 
 | Experiment record | Value |
 |---|---|
-| Pre-registration commit | |
-| Final training results | |
-| Effective-depth verdict | |
+| Pre-registration commit | `8381cc9` (see NB2 §0) |
+| Final training results | All 55 six-epoch final runs completed across 13 conditions. At 32 blocks, the lowest mean final training loss was 0.1949 at α = 0.97 (NB2 §6). |
+| Effective-depth verdict | **Not sure** under the pre-registered rule. All six absolute mean prediction errors were below ε = 0.01851. One paired 95% t interval lay below zero and the other five included zero (NB2 §8). |
+| Local QUICK timings (macOS, MPS) | NB1: 7 s; NB2: 16 s |
 | Lab QUICK timings | |
