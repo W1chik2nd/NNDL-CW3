@@ -50,3 +50,42 @@ About one page in total. One row per meeting; rotate chair and scribe.
 5. **E — Zihan Zhu:** Responsible for developing NB3 as a teaching notebook, maintaining the meeting and AI-use logs, and coordinating the final video.
 
 **Deadline:** All members aim to complete at least 50% of their assigned work by next Friday.
+
+
+## Meeting 3 — 27/11/2026
+
+**Attendees:** Weiming Chen, Peijun Gu, Weize Zheng, Zihan Zhu, Jiaming Li
+
+**Chair:**  Weize Zheng
+
+**Scribe:** Zihan Zhu
+
+**Decisions:**
+
+1. Reviewed the current project progress and identified the remaining tasks for each member.
+2. Agreed that NB1 and NB2 should be completed by the end of the week (29 November).
+3. Planned to begin work on NB3 the following week, using the results and explanations from NB1 and NB2.
+4. Reviewed the existing group AI-use log and checked the entries completed so far.
+
+**Action Items:**
+
+- **Weiming Chen, Peijun Gu, Weize Zheng，Jiaming Li:** Complete the remaining work for NB1 and NB2 by 29 November.
+- **Zihan Zhu:** Begin developing NB3 in the week starting 30 November, based on the completed experiments.
+
+## Meeting 4 — 01/12/2026
+
+**Attendees:** Weiming Chen, Peijun Gu, Weize Zheng, Zihan Zhu, Jiaming Li
+**Chair:** Weiming Chen
+
+**Scribe:**  Zihan Zhu
+
+**Decisions:**
+
+1. Reviewed the overall project progress and confirmed that most of the content in NB1, NB2 and NB3 had been completed.
+2. Discussed the remaining work needed before the final submission.
+3. Reviewed the email regarding the formative feedback session and agreed to wait for the lecturer's response before making further adjustments.
+
+**Action Items:**
+
+- **All members:** Review the remaining notebook content and prepare for the formative feedback session.
+- **All members:** Make any necessary improvements based on the feedback received.
