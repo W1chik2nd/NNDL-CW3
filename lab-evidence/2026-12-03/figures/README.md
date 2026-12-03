@@ -1,8 +1,9 @@
-# 学校完整运行的原图
+# Figures from the full lab run
 
-以下 PNG 直接取自带输出的 notebook。NB3 的第一幅图为理论示意图。
+The PNG files below are taken directly from the executed notebooks of the full run. The first
+NB3 figure is a schematic of the theory, not a result.
 
-| 文件 | Notebook 章节 | 执行序号 |
+| File | Notebook section | Execution count |
 |---|---|---:|
 | [nb1_baseline-fig01.png](nb1_baseline-fig01.png) | 2. Reproducing UDL §11.3: variance doubling and the 1/√2 fix | 5 |
 | [nb1_baseline-fig02.png](nb1_baseline-fig02.png) | 6. Baseline results and variability | 12 |
