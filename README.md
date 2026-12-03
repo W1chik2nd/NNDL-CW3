@@ -23,7 +23,15 @@ Can a 32-block residual MLP predict the training loss of a 16-block MLP at the s
 | Experiment record | Value |
 |---|---|
 | Pre-registration commit | `8381cc9` (see NB2 §0) |
-| Final training results | All 55 six-epoch final runs completed across 13 conditions. At 32 blocks, the lowest mean final training loss was 0.1949 at α = 0.97 (NB2 §6). |
-| Effective-depth verdict | **Not sure** under the pre-registered rule. All six absolute mean prediction errors were below ε = 0.01851. One paired 95% t interval lay below zero and the other five included zero (NB2 §8). |
-| Local QUICK timings (macOS, MPS) | NB1: 7 s; NB2: 16 s |
+| Preliminary experiment: final runs | All 55 six-epoch final runs completed across 13 conditions. At 32 blocks, the lowest mean final training loss was 0.1949 at α = 0.97 (NB2 §6). |
+| Preliminary: effective-depth verdict | **Not sure** under the pre-registered rule. All six absolute mean prediction errors were below ε = 0.01851. One paired 95% t interval lay below zero and the other five included zero (NB2 §8). |
+| Preliminary: H3 (upturn at the smallest effective depth) | **Supported** by the pre-registered test on the effective-depth axis, but weakly: it rests on one condition (16 blocks, α = 0.97) with three seeds, crosses depths, and is partly a learning-rate effect within 16 blocks (NB2 §8b). No upturn within the 32-block curve. |
+| Preliminary: H0 (variance is enough) | **Rejected.** The 32-block curve goes down: 4 of 5 neighbouring differences are clear (NB2 §6). |
+| Audit of the preliminary experiment | Seven weaknesses of the method (NB2 §11.4). The first two, an unconverged six-epoch budget and a 5% learning-rate tie-break that is too wide, are addressed by the improved experiment. |
+| Improved experiment: protocol | [hypotheses_v2.md](hypotheses_v2.md), written before any v2 run apart from a six-run pilot. Each v2 result file stores the file's SHA-256 under `protocol_sha256`, and NB2 §12 checks it. 12 epochs with a cosine learning-rate schedule. The rate is chosen by the lowest two-seed score with no tolerance. The selected rates are in [selected_lr_v2.json](selected_lr_v2.json), and the runs are tagged `v2_pilot`, `v2_tune` and `v2_final`. |
+| Improved experiment: final runs | All 55 twelve-epoch final runs completed. Every condition is flat by the end of the budget: the last two epochs carry 2.5–3.3% of the decrease. At 32 blocks, the lowest mean final training loss was 0.0914 at α = 0.97 (NB2 §12.3–§12.4). |
+| Improved experiment: verdicts | H0 **rejected**: the 32-block curve goes down, with 3 of 5 neighbouring differences clear. Effective depth **enough**: every interval includes zero and every \|error\| ≤ 0.42 ε_v2 (ε_v2 = 0.01949). H3 **not supported**: there is no upturn on any curve. NB2 §12.5–§12.6 say which verdicts changed, and why. |
+| Training environments | PyTorch 2.15.0 on Apple MPS: main sweep, final runs, tie-breaks, control, range check and NB1's three 12-epoch baseline runs. PyTorch 2.8.0: NB1's six-epoch baseline sweep, the 12-epoch sensitivity runs and every run of the improved experiment (on Apple MPS). Each run's JSON records its version under `_meta.torch`. The same seed does not reproduce exactly across versions (NB2 §9, §11.4). |
+| Result files no notebook reads | 17 untagged 12-epoch seed-0 runs (32 blocks, α = 1/√2 and 0.9, PyTorch 2.15.0). They are left over from a switch of the main budget to 12 epochs (commit `c0f4f9a`) that was later reversed. Note also that the NB1 tags `baseline_*_v2` are older than the improved experiment and belong to the preliminary one. |
+| Local QUICK timings (macOS, MPS) | NB1: 7 s; NB2: 26 s; NB3: 1 s |
 | Lab QUICK timings | |
