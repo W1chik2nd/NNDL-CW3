@@ -1,0 +1,130 @@
+# COMP3620 CW3 — Project log
+ 
+**Project:** Does path structure still matter once variance is fixed? Skip weight α and effective
+depth L(1−α²) in deep residual MLPs.
+ 
+**Members and roles** (agreed at the meeting of 20 November 2026)
+ 
+| Role | Member | Responsibility |
+|---|---|---|
+| A | Weiming Chen | Weight initialisation, variance derivation and calibration, Jacobian analysis, theoretical explanations |
+| B | Peijun Gu | ResMLP model and training pipeline, notebook integration, QUICK mode |
+| C | Jiaming Li | Learning-rate selection, 32-block experiments, result figures, sensitivity checks |
+| D | Weize Zheng | 16-block experiments, effective-depth tests, statistical analysis |
+| E | Zihan Zhu | NB3 teaching notebook, meeting and AI-use logs, final video |
+
+ 
+## Part 1 — Meeting log
+ 
+All five members attended all four meetings. Each entry gives the chair and scribe, what was
+decided, and who is responsible for what by when.
+ 
+### Meeting 1 — 9 November 2026
+**Attended:** all five members · **Chair:** Weiming Chen · **Scribe:** Zihan Zhu
+ 
+- **Decided:** (1) Project topic: *After controlling variance, how much does path structure matter
+  in residual networks?* (2) Individual responsibilities to be discussed and assigned at the next
+  meeting.
+- **Actions:** responsibilities and deadlines to be assigned at the next meeting.
+ 
+### Meeting 2 — 20 November 2026
+**Attended:** all five members · **Chair:** Weiming Chen · **Scribe:** Zihan Zhu
+ 
+- **Decided:** (1) Individual responsibilities confirmed from the agreed research plan (roles A–E in
+  the table above). (2) Every member completes at least 50% of their assigned work before the next
+  meeting. (3) Work in parallel where possible, and integrate the results once the required
+  experiments are complete.
+- **Actions:** each member (A–E): their responsibilities in the role table, at least 50% done by
+  Friday 27 November.
+ 
+### Meeting 3 — 27 November 2026
+**Attended:** all five members · **Chair:** Weize Zheng · **Scribe:** Zihan Zhu
+ 
+- **Decided:** (1) Reviewed progress and identified the remaining tasks for each member. (2) NB1 and
+  NB2 to be completed by the end of the week (29 November). (3) NB3 to start the following week,
+  using the results and explanations from NB1 and NB2. (4) Reviewed the AI-use log entries completed
+  so far.
+- **Actions:** Weiming Chen, Peijun Gu, Weize Zheng and Jiaming Li: finish the remaining NB1 and NB2
+  work by 29 November. Zihan Zhu: start NB3 in the week beginning 30 November.
+ 
+### Meeting 4 — 1 December 2026
+**Attended:** all five members · **Chair:** Weiming Chen · **Scribe:** Zihan Zhu
+ 
+- **Decided:** (1) Most of the content of NB1, NB2 and NB3 is complete. (2) Discussed the work
+  remaining before the final submission. (3) Reviewed the email about the formative feedback
+  session, and agreed to wait for the lecturer's reply before making further changes.
+- **Actions:** all members: review the remaining notebook content and prepare for the formative
+  feedback session (2–3 December). All members: make improvements based on the feedback by 4 December.
+ 
+### Meeting 5 - x December 2026
+**Attended:** all five members · **Chair:** Weiming Chen · **Scribe:** Zihan Zhu
+ 
+
+ 
+## Part 2 — AI-use log
+ 
+The entries below show four kinds of use: reviewing and debugging code; checking derivations and
+the wording of the decision rules; explaining concepts and drafting teaching text; and operating
+the lab machine for the GPU replication. Our group established clear rules for AI use: AI tools were not permitted to conduct experiments independently or generate complex code containing more than one compound statement. All AI-generated content was required to be explicitly labelled as “AI-generated”. This label could only be removed after the content had been reviewed and approved by another group member, ensuring that all AI-assisted contributions were subject to human verification before being incorporated into the final notebook.
+ 
+### Weiming Chen (A) — Claude Opus 5.5 — 23 November 2026, stages 0–1
+ 
+- **Used for:** reviewing the plan for NB1 §2–§4; helping to find one bug; checking the variance
+  derivation; reading the decision rules back to find unclear wording. No training runs and no
+  experiment results were produced with it.
+- **Output rejected or corrected:** the assistant's first version of `calibrate` computed the block
+  moments as float64 tensors, which fails on the MPS development machine, so the device-side
+  reduction was kept. Two sentences of the decision rules claimed more than the calibration
+  guarantees and were rewritten. A post hoc note was added to `hypotheses.md` recording that the
+  t-interval helpers are `_t_crit` in NB1 and `paired_t_ci95` in NB2, not a helper in `utils.py`.
+- **How it was checked:** re-derived σ²(α) = 2(1−α²)/D by hand and compared it with NB1 §3. Re-ran
+  the NB1 §2 and §4 cells and checked the calibrated forward ratio (worst deviation 2×10⁻⁶) and the
+  backward per-block factor (0.99–1.01) against the printed table. Checked the epoch-1 and final
+  losses that the cells report against `results/`.
+- **How effective it was:** It helped narrow down the MPS calibration bug and flag wording that overstated what the calibration guarantees. The proposed fix did not work on MPS, so I revised it and verified the final implementation myself.
+ 
+### Peijun Gu (B) — [To fill]
+
+**[To fill]**
+ 
+### Jiaming Li (C) — DeepSeek V41 Flash — 24 November 2026, stage 1
+ 
+- **Used for:** refining `sweep()` and `select_lr()`: extending the learning-rate grid, checking
+  which learning rates are usable, breaking ties with an additional random seed, and caching
+  results. Also asked how to keep the usable-rate threshold τ consistent across machines, and for
+  a suggestion on implementing the optional parameter-matched control.
+- **Output rejected or corrected, and why:** [To fill]
+- **How it was checked; how effective it was:** [To fill]
+ 
+<!--
+NB2 §11.4 (item 3) found that τ did not carry over between PyTorch versions. If that relates to the
+advice about τ across machines, describe here what was suggested and what happened.
+-->
+ 
+### Weize Zheng (D) — OpenAI Codex — 3 December 2026 — NB2 seed-pairing verification
+
+- **Used For:** The two interpolated 16-block conditions have final losses for seeds 1–3, but their neighbouring 32-block conditions have seeds 1–5. Interpolating the 32-block condition means first would let seeds 4 and 5 move the predictions even though neither seed has a corresponding observation in the 16-block conditions. This could create an apparent prediction error unrelated to effective depth.
+- **What AI did:** Codex traced the two calculations in NB2 §8 and identified where to keep them separate: interpolate between the neighbouring 32-block losses for each target seed on the log-effective-depth axis, then subtract the prediction from that seed's observed loss. Use all planned 32-block seeds when computing the condition means for the practical margin ε. This confirmed the approach already implemented in `ca9cfbf`; no notebook code was changed.
+- **How it was checked:** Codex reran the existing `test_interpolation_uses_only_matching_seeds` offline. Adding 0.15 only to the synthetic 32-block losses for seeds 4 and 5 left both interpolated errors at 0.00000. All four exact-pair errors moved from 0.00000 to −0.06000, as two of their five predicted losses rose by 0.15 each. The margin ε also changed, from 0.0337423 to 0.0256245. These are synthetic verification values, not training results.
+- **How effective it was:** The check showed why using pre-averaged losses is wrong for paired predictions and why dropping seeds 4 and 5 everywhere is also wrong. No training was run.
+ 
+
+### Weize Zheng (D) — Claude Opus 5.5 — 3 December 2026 — Pre-submission review  
+- **Used for:** reviewing the `main` branch against the 70–100% marking band. From the result files
+  it recomputed the matched-pair prediction errors, the correlation between seeds across the two
+  depths, unpaired (Welch-type) intervals for the effective-depth test, and a decomposition of
+  matched pair A using the parameter-matched control.
+- **What we did with it:** After we reran the experiments under the revised protocol, Claude flagged sections of NB3 that still referred to the earlier experiment. We accepted the suggestion and asked Zihan, who was responsible for NB3, to update those sections to reflect the revised experiment.  
+ 
+### Zihan Zhu (E) — ChatGPT (OpenAI, GPT-6) — 1 December 2026, NB3
+ 
+- **Used for:** understanding second moments, residual connections and effective depth, checked
+  against the lecture slides and NB1/NB2; drafting explanations; guidance on plotting code for NB3.
+- **Output corrected:** the first AI-generated draft asked Prediction 1 both before and after the
+  figure in Section 3, which made the teaching sequence confusing. The repeated question was removed
+  and a single prediction kept, after the figure.
+- **How effective it was:** useful for understanding the mathematical concepts, but some
+  suggestions needed correction. After the code was tested and modified, NB3 ran successfully in
+  QUICK mode. **[To fill: which other suggestions were wrong, and how you noticed.]**
+ 
+ 
