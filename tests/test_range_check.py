@@ -1,8 +1,4 @@
-"""Offline tests for the NB1 §7 range-check cells. No notebook setup, downloads or training.
-
-Run with `python tests/test_range_check.py`, or `--demo` to print a synthetic table.
-The functions are loaded out of the notebook itself, so the tests cover the cell that ships.
-"""
+"""Offline tests for the NB1 §7 range-check cells; `--demo` prints a synthetic table."""
 import json
 import math
 import sys
@@ -89,7 +85,7 @@ class RangeCheckTest(unittest.TestCase):
         self.assertEqual([row["epoch"] for row in result["rows"]], list(ANCHORS))
         for row in result["rows"]:
             self.assertAlmostEqual(row["gap"], 0.0)
-            self.assertAlmostEqual(row["lo"], -row["hi"])  # symmetric about zero
+            self.assertAlmostEqual(row["lo"], -row["hi"])
             self.assertFalse(row["excludes_zero"])
 
     def test_clear_gap_separates_at_every_epoch(self):
@@ -98,7 +94,7 @@ class RangeCheckTest(unittest.TestCase):
         self.assertEqual(result["separating_epochs"], list(ANCHORS))
         self.assertTrue(result["verdict"].startswith("distinguishable at epoch"))
         for row in result["rows"]:
-            self.assertLess(row["gap"], 0)                # alpha = 0.9 has the lower loss
+            self.assertLess(row["gap"], 0)
             self.assertFalse(row["lo"] <= 0 <= row["hi"])
 
     def test_separates_early_only(self):
@@ -137,11 +133,11 @@ class RangeCheckTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             range_check([])
         with self.assertRaises(ValueError):
-            range_check(flat() + [dict(flat()[0])])              # duplicate run
+            range_check(flat() + [dict(flat()[0])])
         one_seed = [r for r in flat() if r["seed"] == 0]
-        with self.assertRaises(ValueError):                      # no spread to put an interval on
+        with self.assertRaises(ValueError):
             range_check(one_seed)
-        with self.assertRaises(ValueError):                      # three alphas
+        with self.assertRaises(ValueError):
             range_check(flat(), alphas=(0.5, 0.9, 0.97))
 
     def test_unrelated_runs_do_not_enter(self):
@@ -163,7 +159,7 @@ class TCritTest(unittest.TestCase):
         self.assertAlmostEqual(_t_crit(0.95, 30), 2.042, places=3)
         self.assertAlmostEqual(_t_crit(0.95, 200), 1.9718, places=3)
         values = [_t_crit(0.95, df) for df in (2, 5, 10, 20, 30, 60, 200)]
-        self.assertEqual(values, sorted(values, reverse=True))   # wider for fewer df
+        self.assertEqual(values, sorted(values, reverse=True))
         self.assertEqual(_t_crit(0.95, 0), math.inf)
 
 

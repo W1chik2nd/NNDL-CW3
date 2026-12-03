@@ -8,10 +8,6 @@ __pycache__/
 .venv/
 venv/
 
-# model weights: only QUICK-mode checkpoints are committed
-checkpoints/*.pt
-!checkpoints/quick_*.pt
-
 # OS / editors
 .DS_Store
 .vscode/

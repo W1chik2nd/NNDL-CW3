@@ -52,7 +52,6 @@ class SectionTest(unittest.TestCase):
         self.assertEqual({r["alpha"] for r in rows if r["method"] == "interpolated"},
                          {C.ALPHA_UDL, 0.9})
         self.assertNotIn(0.97, [r["alpha"] for r in rows])
-        # The full 32-block means include two extra synthetic seed offsets for matched conditions.
         self.assertAlmostEqual(report["epsilon"], 0.0002)
         for r in rows:
             seeds = C.MATCHED_PAIR_SEEDS if r["method"] == "matched" else C.FINAL_SEEDS
@@ -68,7 +67,6 @@ class SectionTest(unittest.TestCase):
 
     def test_interpolation_uses_only_matching_seeds(self):
         records = fixture(0.06)
-        # These belong to the 32-block curve, but not to the three interpolated pairs.
         for r in records:
             if r["depth"] == 32 and r["seed"] > 3:
                 r["final_train_loss"] += 0.15

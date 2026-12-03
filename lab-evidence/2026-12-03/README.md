@@ -2,7 +2,8 @@
 
 Both experiments of this repository (the preliminary protocol of `hypotheses.md` and the improved
 protocol of `hypotheses_v2.md`) were run again from scratch on a lab GPU. NB2 §13 analyses the
-results; this folder holds the evidence.
+results, NB3 teaches the final experiment with them beside ours, and this folder holds the
+evidence.
 
 | Item | Value |
 |---|---|
@@ -64,8 +65,8 @@ repository notebooks were not changed by it.
 |---|---|
 | `full/` | NB1–NB3 with the outputs of the full run; `control_records.json`; `jacobian_*.npz` |
 | `quick/` | NB1–NB3 with the outputs of the QUICK run |
-| `project/results/` | The 595 run files of the full run (read by NB2 §13) |
-| `project/selected_lr.json`, `project/selected_lr_v2.json` | The learning rates selected in the lab under the two protocols |
+| `project/results/` | The 595 run files of the full run (read by NB2 §13 and NB3) |
+| `project/selected_lr.json`, `project/selected_lr_v2.json` | The learning rates selected in the lab under the two protocols (read by NB2 §13; NB3 reads the v2 file) |
 | `environment/` | `gpu-environment.txt` (host, GPU, driver, versions, commit, protocol hashes), `packages.txt`, `environment-probe.txt` (the desktop host used to reach the GPU host), `smoke.txt`, `unittest.txt`, `tests.txt` (the pytest attempt), `run.sh`, `execute.py`, `clone.log`, `access.log` |
 | `gpu-environment-startup.txt` | An earlier copy of `environment/gpu-environment.txt`, taken before the version report at its end was written |
 | `run.log`, `progress.json`, `progress.jsonl` | The run log and the progress monitor (a status line every minute or two) |

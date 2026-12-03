@@ -1,12 +1,7 @@
-"""Question-independent helpers for the CW3 notebooks.
+"""Helpers for the notebooks: environment, seeding, data, evaluation, result files and plotting.
 
-Kept here, as the brief allows: environment checks, seeding, data loading,
-batching, evaluation, result files and plotting. Code that matters for the
-research question (the residual block, initialisation, calibration, the
-training loop and the Jacobian metrics) is written and documented in the
-notebooks.
-
-Run `python utils.py` on a lab machine for a quick smoke test.
+The model, initialisation, calibration and training loop are in the notebooks.
+`python utils.py` runs a smoke test.
 """
 from __future__ import annotations
 
@@ -27,11 +22,8 @@ DATA_DIR = ROOT / "data"
 RESULTS_DIR = ROOT / "results"
 
 
-# ---------------------------------------------------------------------------
-# Environment and reproducibility
-# ---------------------------------------------------------------------------
 def env_report(verbose: bool = True) -> dict:
-    """Collect (and optionally print) versions and the compute device."""
+    """Print and return library versions and the compute device."""
     info = {
         "python": sys.version.split()[0],
         "platform": platform.platform(),
@@ -59,7 +51,7 @@ def env_report(verbose: bool = True) -> dict:
 
 
 def get_device(allow_mps: bool = True) -> torch.device:
-    """CUDA if available, else Apple MPS (local development), else CPU."""
+    """CUDA, else Apple MPS, else CPU."""
     if torch.cuda.is_available():
         return torch.device("cuda")
     mps = getattr(torch.backends, "mps", None)
@@ -69,7 +61,7 @@ def get_device(allow_mps: bool = True) -> torch.device:
 
 
 def set_seed(seed: int) -> None:
-    """Seed Python, NumPy and PyTorch (CPU and all GPUs)."""
+    """Seed Python, NumPy and PyTorch."""
     random.seed(seed)
     np.random.seed(seed)
     torch.manual_seed(seed)
@@ -78,29 +70,19 @@ def set_seed(seed: int) -> None:
 
 
 def make_generator(seed: int) -> torch.Generator:
-    """A CPU generator, e.g. for reproducible shuffling order."""
+    """A seeded CPU generator."""
     return torch.Generator().manual_seed(seed)
 
 
-# ---------------------------------------------------------------------------
-# Data
-# ---------------------------------------------------------------------------
 def load_fashion_mnist(device: torch.device | str | None = None,
                        n_val: int = 10_000, split_seed: int = 0,
                        n_calib: int = 512, calib_seed: int = 1,
                        data_dir: Path | str = DATA_DIR) -> dict:
-    """Load Fashion-MNIST as flat, standardised tensors.
+    """Flat Fashion-MNIST standardised with the training split's mean and std.
 
-    - Images are flattened to 784 values in [0, 1], then standardised with the
-      mean and std (single scalars) of the training split only.
-    - The 60k official training images are split into train (60k - n_val) and
-      validation (n_val) with a fixed seed, independent of the run seed.
-    - `x_calib` is a fixed batch of `n_calib` training images for calibration.
-
-    Returns a dict with x_train, y_train, x_val, y_val, x_test, y_test,
-    x_calib, mean, std.
+    Returns x/y for train, val and test, a fixed calibration batch x_calib, and mean and std.
     """
-    import torchvision  # imported here so `import utils` works without it
+    import torchvision
 
     train = torchvision.datasets.FashionMNIST(str(data_dir), train=True, download=True)
     test = torchvision.datasets.FashionMNIST(str(data_dir), train=False, download=True)
@@ -140,7 +122,7 @@ def load_fashion_mnist(device: torch.device | str | None = None,
 def iterate_minibatches(x: torch.Tensor, y: torch.Tensor, batch_size: int,
                         generator: torch.Generator | None = None,
                         shuffle: bool = True, drop_last: bool = False):
-    """Yield (xb, yb) mini-batches. Pass a seeded generator for a reproducible order."""
+    """Yield (xb, yb) mini-batches."""
     n = len(x)
     if shuffle:
         idx = torch.randperm(n, generator=generator).to(x.device)
@@ -155,11 +137,7 @@ def iterate_minibatches(x: torch.Tensor, y: torch.Tensor, batch_size: int,
 @torch.no_grad()
 def evaluate(model: torch.nn.Module, x: torch.Tensor, y: torch.Tensor,
              batch_size: int = 4096) -> dict:
-    """Mean cross-entropy and accuracy over a whole dataset, in eval mode.
-
-    Use this (not a running average over training batches) for every reported
-    loss, so loss and accuracy always describe the same model state.
-    """
+    """Mean cross-entropy and accuracy over a whole dataset, in eval mode."""
     was_training = model.training
     model.eval()
     total_loss, correct = 0.0, 0
@@ -172,16 +150,13 @@ def evaluate(model: torch.nn.Module, x: torch.Tensor, y: torch.Tensor,
     return {"loss": total_loss / n, "acc": correct / n}
 
 
-# ---------------------------------------------------------------------------
-# Result files (one JSON per training run)
-# ---------------------------------------------------------------------------
 _KEY_FIELDS = ("depth", "alpha", "lr", "seed", "epochs")
 DEFAULT_WIDTH = 256
 
 
 def run_name(depth: int, alpha: float, lr: float, seed: int, epochs: int, tag: str = "",
              width: int = DEFAULT_WIDTH) -> str:
-    """Canonical file stem for one run, e.g. 'L32_w256_a0.7071_lr0.003_s1_e6'."""
+    """File stem of one run, e.g. 'L32_w256_a0.7071_lr0.003_s1_e6'."""
     stem = f"L{depth}_w{width}_a{alpha:.4f}_lr{lr:g}_s{seed}_e{epochs}"
     return f"{stem}_{tag}" if tag else stem
 
@@ -193,12 +168,12 @@ def result_path(depth, alpha, lr, seed, epochs, tag="", width=DEFAULT_WIDTH,
 
 def result_exists(depth, alpha, lr, seed, epochs, tag="", width=DEFAULT_WIDTH,
                   results_dir=RESULTS_DIR) -> bool:
-    """True if this run is already saved (lets long sweeps resume after interruption)."""
+    """True if this run is already saved."""
     return result_path(depth, alpha, lr, seed, epochs, tag, width, results_dir).exists()
 
 
 def git_commit() -> str | None:
-    """Short hash of the current commit, or None outside a git repository."""
+    """Short hash of the current commit, or None."""
     try:
         out = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT,
                              capture_output=True, text=True, timeout=5)
@@ -216,7 +191,7 @@ def _jsonable(v):
     if isinstance(v, (np.floating, np.integer, np.bool_)):
         v = v.item()
     if isinstance(v, float) and not math.isfinite(v):
-        return str(v)  # JSON has no NaN/inf; stored as "nan" / "inf"
+        return str(v)
     if isinstance(v, dict):
         return {k: _jsonable(x) for k, x in v.items()}
     if isinstance(v, (list, tuple)):
@@ -226,12 +201,7 @@ def _jsonable(v):
 
 def save_result(record: dict, tag: str = "", results_dir: Path | str = RESULTS_DIR,
                 overwrite: bool = False) -> Path:
-    """Save one run as JSON. `record` must contain depth, alpha, lr, seed, epochs
-    (and width, if it is not the default 256).
-
-    Adds the time, git commit, library versions and compute device so every cached number can
-    be traced back to the code that produced it.
-    """
+    """Save one run as JSON, with its time, commit, torch version, device and tag."""
     missing = [k for k in _KEY_FIELDS if k not in record]
     if missing:
         raise KeyError(f"record is missing {missing}")
@@ -249,10 +219,7 @@ def save_result(record: dict, tag: str = "", results_dir: Path | str = RESULTS_D
 
 
 def load_results(results_dir: Path | str = RESULTS_DIR, tag: str | None = None, **filters) -> list[dict]:
-    """Load saved runs, optionally filtered, e.g. load_results(depth=32, seed=1).
-
-    Float filters (alpha, lr) match within 1e-6. `tag=None` ignores tags.
-    """
+    """Load saved runs, filtered by tag and fields; float fields match within 1e-6."""
     records = []
     for p in sorted(Path(results_dir).glob("*.json")):
         r = json.loads(p.read_text())
@@ -272,37 +239,8 @@ def load_results(results_dir: Path | str = RESULTS_DIR, tag: str | None = None, 
     return records
 
 
-def summarise(records: list[dict], metric: str, by=("depth", "width", "alpha")) -> list[dict]:
-    """Group runs by `by` and report n, mean and sample sd of `metric`.
-
-    Diverged runs (record['diverged'] true) are counted but not averaged.
-    Records saved without a width count as width 256.
-    """
-    groups: dict[tuple, list[dict]] = {}
-    for r in records:
-        r = {"width": DEFAULT_WIDTH, **r}
-        key = tuple(round(r[k], 6) if isinstance(r[k], float) else r[k] for k in by)
-        groups.setdefault(key, []).append(r)
-    rows = []
-    for key in sorted(groups):
-        rs = groups[key]
-        vals = [float(r[metric]) for r in rs if not r.get("diverged") and metric in r]
-        rows.append({
-            **dict(zip(by, key)),
-            "n": len(vals),
-            "n_diverged": sum(bool(r.get("diverged")) for r in rs),
-            "mean": float(np.mean(vals)) if vals else float("nan"),
-            "sd": float(np.std(vals, ddof=1)) if len(vals) > 1 else float("nan"),
-            "values": vals,
-        })
-    return rows
-
-
-# ---------------------------------------------------------------------------
-# Plotting
-# ---------------------------------------------------------------------------
 def plot_mean_sd(ax, x, runs, label=None, **kwargs):
-    """Mean line with a +/- 1 sd band over seeds. `runs`: array-like (n_seeds, len(x))."""
+    """Mean line with a ±1 sd band; runs has shape (n_seeds, len(x))."""
     runs = np.asarray(runs, dtype=float)
     mean = runs.mean(axis=0)
     line, = ax.plot(x, mean, label=label, **kwargs)
@@ -312,28 +250,6 @@ def plot_mean_sd(ax, x, runs, label=None, **kwargs):
     return line
 
 
-def plot_seed_points(ax, x, values_per_x, label=None, jitter=0.0, seed=0, **kwargs):
-    """One dot per seed at each x, plus a line through the means."""
-    rng = np.random.default_rng(seed)
-    means = []
-    line = None
-    for xi, vals in zip(x, values_per_x):
-        vals = np.asarray(vals, dtype=float)
-        xs = xi + jitter * rng.uniform(-1, 1, size=len(vals))
-        pts = ax.scatter(xs, vals, s=14, alpha=0.6,
-                         color=None if line is None else line.get_color())
-        means.append(vals.mean() if len(vals) else np.nan)
-        if line is None:
-            line, = ax.plot([], [], label=label, color=pts.get_facecolor()[0], **kwargs)
-    line.set_data(x, means)
-    ax.relim()
-    ax.autoscale_view()
-    return line
-
-
-# ---------------------------------------------------------------------------
-# Smoke test
-# ---------------------------------------------------------------------------
 if __name__ == "__main__":
     import tempfile
 

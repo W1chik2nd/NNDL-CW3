@@ -1,12 +1,7 @@
-# Measured on feng-glinux-02, 2026-11-19; condaenv/dl2026/2026-11-03
-# Python 3.14.10 (interpreter version, not a pip package)
-# The cached results in results/ were trained in two environments (each run's JSON records its
-# version under _meta.torch): torch 2.15.0 on Apple MPS for the main sweep, final runs, tie-breaks,
-# control and range check; torch 2.8.0 for the NB1 baseline sweep and the 12-epoch sensitivity runs.
-# QUICK mode only replays those results; it was also checked with Python 3.9.6 and torch 2.8.0.
-# Linux with an NVIDIA GPU: install as below.
-# macOS or CPU-only machines: the +cu130 builds do not exist there; instead run
-#   pip install torch==2.14.1 torchvision==0.29.1 numpy==2.5.4 matplotlib==3.11.2 jupyter
+# Lab environment: feng-glinux-02, condaenv/dl2026/2026-11-03, Python 3.14.10 (also used for the
+# lab replication). The cached runs in results/ were trained with torch 2.15.0 and 2.8.0 on Apple
+# MPS; each run records its version under _meta.torch.
+# macOS or CPU only: pip install torch==2.14.1 torchvision==0.29.1 numpy==2.5.4 matplotlib==3.11.2 jupyter
 --extra-index-url https://download.pytorch.org/whl/cu130
 torch==2.14.1+cu130
 torchvision==0.29.1+cu130

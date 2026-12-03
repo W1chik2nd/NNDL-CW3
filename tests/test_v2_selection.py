@@ -14,9 +14,9 @@ import config as C
 CELLS = {cell["id"]: "".join(cell["source"])
          for cell in json.loads((ROOT / "nb2_experiment.ipynb").read_text())["cells"]}
 NS = {"C": C, "np": np, "QUICK": True}
-exec(compile(CELLS["nb2-16"], "NB2 §4", "exec"), NS)      # _lr_key, _final_loss, extension constants
+exec(compile(CELLS["nb2-16"], "NB2 §4", "exec"), NS)
 exec(compile(CELLS["v2-code"], "NB2 §12", "exec"), NS)
-REAL_SCORE = NS["v2_score"]          # the tests below swap NS["v2_score"] for synthetic scores
+REAL_SCORE = NS["v2_score"]
 
 
 def bowl(minimum, fail_above=float("inf"), fail_below=0.0):
@@ -36,12 +36,12 @@ def select(score, tau=0.2):
 class SelectionTest(unittest.TestCase):
     def test_midpoint_can_win(self):
         selected, grid, candidates = select(bowl(0.0042, fail_above=0.05))
-        self.assertEqual(selected, 0.00387)          # sqrt(0.003 * 0.005), 3 significant digits
+        self.assertEqual(selected, 0.00387)          # sqrt(0.003 * 0.005)
         self.assertEqual(set(candidates), {0.005, 0.00387, 0.00707})
         self.assertEqual(selected, min(candidates, key=candidates.get))
 
     def test_no_preference_for_the_smaller_rate(self):
-        # 0.005 and 0.01 are within 5% of each other; the preliminary rule would take 0.005.
+        # Within 5%: the preliminary rule would take 0.005.
         scores = {0.005: 0.1500, 0.01: 0.1499}
         def score(depth, alpha, lr):
             if lr in scores:
@@ -53,7 +53,7 @@ class SelectionTest(unittest.TestCase):
 
     def test_grid_extends_until_both_ends_fail(self):
         _, grid, _ = select(bowl(0.03, fail_above=0.5), tau=0.3)
-        self.assertIn(0.09, grid)                     # best on the top edge: extend upward
+        self.assertIn(0.09, grid)
         top = max(grid)
         self.assertTrue(math.isinf(grid[top]) or grid[top] > 0.3)
         bottom = min(grid)
