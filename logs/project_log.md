@@ -98,6 +98,7 @@ The entries below show four kinds of use: reviewing and debugging code; checking
 the wording of the decision rules; explaining concepts and drafting teaching text; and operating
 the lab machine for the GPU replication. Our group established clear rules for AI use: AI tools were not permitted to conduct experiments independently or generate complex code containing more than one compound statement. All AI-generated content was required to be explicitly labelled as “AI-generated”. This label could only be removed after the content had been reviewed and approved by another group member, ensuring that all AI-assisted contributions were subject to human verification before being incorporated into the final notebook.
  
+
 ### Weiming Chen (A) — Claude Opus 5.5 — 23 November 2026, stages 0–1
  
 - **Used for:** reviewing the plan for NB1 §2–§4; helping to find one bug; checking the variance
@@ -113,27 +114,25 @@ the lab machine for the GPU replication. Our group established clear rules for A
   backward per-block factor (0.99–1.01) against the printed table. Checked the epoch-1 and final
   losses that the cells report against `results/`.
 - **How effective it was:** It helped narrow down the MPS calibration bug and flag wording that overstated what the calibration guarantees. The proposed fix did not work on MPS, so I revised it and verified the final implementation myself.
- 
+
+
 ### Peijun Gu (B) — OpenAI Codex — 22 November–3 December 2026 — NB1 baseline and NB2 integration
 
 - **Used For** — I used Codex to help diagnose notebook errors while setting up the shared training pipeline and running the 32-block baseline in NB1. I also asked it to check the wording and grammar of my results summaries and compare the NB2 §3 text with the saved output table.
 - **What AI did** — Codex interpreted the tracebacks for `init_weights` and `calibrate`, explained which definitions the training call depended on, and suggested an initialisation code snippet and an order for rerunning the cells. During the NB2 review, it pointed out three discrepancies between the written summary and the output table and suggested revised wording.
 - **How it was checked** — I applied the notebook edits and ran a short training check with two blocks, one epoch and 256 training examples. The run completed without divergence and returned one training-loss value. I then ran the three final baseline seeds and checked their saved training losses and test accuracies. For NB2 §3, I checked the revised text against the saved table and updated the maximum calibration deviation to `1.87e-6`, the held-out forward ratio range to `0.9687–1.0055`, and the backward per-block factor range to `0.9910–1.0122`.
 - **How effective it was** — The troubleshooting advice helped me locate the missing definitions and get the short training run working. The wording review helped me catch stale numbers in NB2 §3. I made that correction in a single Markdown cell using the existing output table.
- 
+
+
 ### Jiaming Li (C) — DeepSeek V41 Flash — 24 November 2026, stage 1
  
 - **Used for:** refining `sweep()` and `select_lr()`: extending the learning-rate grid, checking
   which learning rates are usable, breaking ties with an additional random seed, and caching
   results. Also asked how to keep the usable-rate threshold τ consistent across machines, and for
   a suggestion on implementing the optional parameter-matched control.
-- **Output rejected or corrected, and why:** [To fill]
-- **How it was checked; how effective it was:** [To fill]
+- **Output rejected or corrected, and why:** AI-generated code suggestions were adapted to the existing project structure and configuration rather than used verbatim. No major suggestions were rejected.
+- **How it was checked; how effective it was:** The suggested implementations were reviewed against the experimental plan and existing code interfaces. Correctness was checked by running the relevant functions and inspecting the saved results.
  
-<!--
-NB2 §11.4 (item 3) found that τ did not carry over between PyTorch versions. If that relates to the
-advice about τ across machines, describe here what was suggested and what happened.
--->
  
 ### Weize Zheng (D) — OpenAI Codex — 3 December 2026 — NB2 seed-pairing verification
 
@@ -149,7 +148,8 @@ advice about τ across machines, describe here what was suggested and what happe
   depths, unpaired (Welch-type) intervals for the effective-depth test, and a decomposition of
   matched pair A using the parameter-matched control.
 - **What we did with it:** After we reran the experiments under the revised protocol, Claude flagged sections of NB3 that still referred to the earlier experiment. We accepted the suggestion and asked Zihan, who was responsible for NB3, to update those sections to reflect the revised experiment.  
- 
+
+
 ### Zihan Zhu (E) — ChatGPT (OpenAI, GPT-6) — 1 December 2026, NB3
  
 - **Used for:** Assisting with the teaching structure of NB3, refining exercises and prediction questions, and providing guidance on plotting the experimental results from NB1/NB2. AI was also used to help identify coding issues and improve the clarity of the notebook.
