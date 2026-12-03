@@ -23,6 +23,7 @@ Both experiments were also run again from scratch on a lab GPU ([lab-evidence/20
 | [selected_lr.json](selected_lr.json), [selected_lr_v2.json](selected_lr_v2.json) | Learning rates selected under each protocol |
 | [lab-evidence/2026-12-03](lab-evidence/2026-12-03/) | Environment, executed notebooks, run files and logs of the lab replication |
 | `tests/` | Offline tests of the analysis code: `python -m unittest discover -s tests` |
+| `logs/` | Project log: meetings, and the feedback from trials of NB3 by students outside the group |
 
 ## Running
 
