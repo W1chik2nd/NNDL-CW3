@@ -1,0 +1,28 @@
+test_bad_finals_stop_analysis (test_effective_depth.SectionTest.test_bad_finals_stop_analysis) ... ok
+test_cached_notebook_report (test_effective_depth.SectionTest.test_cached_notebook_report) ... ok
+test_flat_curve_and_coverage (test_effective_depth.SectionTest.test_flat_curve_and_coverage) ... ok
+test_interpolation_uses_only_matching_seeds (test_effective_depth.SectionTest.test_interpolation_uses_only_matching_seeds) ... ok
+test_log_interpolation_and_error_sign (test_effective_depth.SectionTest.test_log_interpolation_and_error_sign) ... ok
+test_paired_ci_uses_seed_error_variance_and_correct_df (test_effective_depth.SectionTest.test_paired_ci_uses_seed_error_variance_and_correct_df) ... ok
+test_unrelated_runs_do_not_enter (test_effective_depth.SectionTest.test_unrelated_runs_do_not_enter) ... ok
+test_verdict_all_three_paths_and_strict_margin (test_effective_depth.SectionTest.test_verdict_all_three_paths_and_strict_margin) ... ok
+test_bad_input_raises (test_range_check.RangeCheckTest.test_bad_input_raises) ... ok
+test_clear_gap_separates_at_every_epoch (test_range_check.RangeCheckTest.test_clear_gap_separates_at_every_epoch) ... ok
+test_diverged_run_is_listed_and_not_averaged (test_range_check.RangeCheckTest.test_diverged_run_is_listed_and_not_averaged) ... ok
+test_flat_is_not_distinguishable (test_range_check.RangeCheckTest.test_flat_is_not_distinguishable) ... ok
+test_picks_the_best_learning_rate_for_each_alpha (test_range_check.RangeCheckTest.test_picks_the_best_learning_rate_for_each_alpha) ... ok
+test_separates_early_only (test_range_check.RangeCheckTest.test_separates_early_only) ... ok
+test_unrelated_runs_do_not_enter (test_range_check.RangeCheckTest.test_unrelated_runs_do_not_enter) ... ok
+test_table_and_tail (test_range_check.TCritTest.test_table_and_tail) ... ok
+test_every_rate_failing_raises (test_v2_selection.SelectionTest.test_every_rate_failing_raises) ... ok
+test_grid_extends_until_both_ends_fail (test_v2_selection.SelectionTest.test_grid_extends_until_both_ends_fail) ... ok
+test_midpoint_can_win (test_v2_selection.SelectionTest.test_midpoint_can_win) ... ok
+test_no_preference_for_the_smaller_rate (test_v2_selection.SelectionTest.test_no_preference_for_the_smaller_rate) ... ok
+test_quick_mode_never_trains (test_v2_selection.SelectionTest.test_quick_mode_never_trains) ... ok
+test_score_fails_when_one_seed_diverges (test_v2_selection.SelectionTest.test_score_fails_when_one_seed_diverges) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 0.423s
+
+OK
+v2 protocol: hypotheses_v2.md, SHA-256 fb5eb99c45e4...;  12 epochs, cosine schedule, tuning seeds (0, 6)

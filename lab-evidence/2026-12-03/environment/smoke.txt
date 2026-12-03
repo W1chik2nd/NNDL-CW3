@@ -1,0 +1,23 @@
+== environment ==
+         python: 3.14.10
+       platform: Linux-5.14.0-687.64.1.el9_8.x86_64-x86_64-with-glibc2.34
+          torch: 2.14.1+cu130
+          numpy: 2.5.4
+ cuda_available: True
+  mps_available: False
+         device: cuda
+    torchvision: 0.29.1+cu130
+     matplotlib: 3.11.2
+
+== data ==
+ x_train: (50000, 784)
+   x_val: (10000, 784)
+  x_test: (10000, 784)
+ x_calib: (512, 784)
+train mean/std after standardising: 0.000 / 1.000
+first batch: (128, 784) (128,)
+
+== result files ==
+0.3 -> round trip ok
+
+smoke test passed

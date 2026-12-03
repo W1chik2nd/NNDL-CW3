@@ -1,0 +1,23 @@
+{
+ "width": 256,
+ "depth": 32,
+ "alpha": 0.97,
+ "lr": 0.09,
+ "seed": 0,
+ "epochs": 6,
+ "schedule": "constant",
+ "train_loss": [],
+ "val_loss": [],
+ "train_acc": [],
+ "val_acc": [],
+ "final_train_loss": null,
+ "diverged": true,
+ "seconds": 0.0744661200005794,
+ "_meta": {
+  "saved_at": "2026-12-03 06:07:47",
+  "git_commit": "c93f433",
+  "torch": "2.14.1+cu130",
+  "device": "cuda",
+  "tag": ""
+ }
+}

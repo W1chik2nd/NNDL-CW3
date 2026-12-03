@@ -1,0 +1,28 @@
+{
+  "checked": "2026-12-03 14:52:29 +0000",
+  "fresh_jsons": 595,
+  "stage": [
+    "full nb2_experiment.ipynb wall_seconds 36023.241099432",
+    "full nb3_teaching.ipynb started",
+    "full nb3_teaching.ipynb wall_seconds 18.75272517799749"
+  ],
+  "tags": {
+    "baseline_tune_v2": 8,
+    "baseline_final_v2": 6,
+    "rangecheck": 18,
+    "sweep": 124,
+    "tiebreak": 22,
+    "final": 55,
+    "sens": 18,
+    "control": 5,
+    "v2_pilot": 6,
+    "v2_tune": 278,
+    "v2_final": 55
+  },
+  "devices": {
+    "cuda": 595
+  },
+  "invalid": [],
+  "complete": true,
+  "error": false
+}
