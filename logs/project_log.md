@@ -56,9 +56,13 @@ decided, and who is responsible for what by when.
 - **Actions:** all members: review the remaining notebook content and prepare for the formative
   feedback session (2–3 December). All members: make improvements based on the feedback by 4 December.
  
-### Meeting 5 - x December 2026
+### Meeting 5 — 3 December 2026
+
 **Attended:** all five members · **Chair:** Weiming Chen · **Scribe:** Zihan Zhu
- 
+
+- **Decided:** (1) Reviewed all three notebooks together to check the overall project content and progress. (2) Checked whether each member had completed their AI-use log and reviewed the existing entries for accuracy and completeness. (3) Discussed the preparation for the final group video and arranged the speaking order for all five members.
+- **Actions:** all members: finalise their AI-use log entries and make any necessary corrections. All members: prepare their individual speaking parts for the final video according to the agreed order before recording.
+
 
  
 ## Part 2 — AI-use log
@@ -121,13 +125,7 @@ advice about τ across machines, describe here what was suggested and what happe
  
 ### Zihan Zhu (E) — ChatGPT (OpenAI, GPT-6) — 1 December 2026, NB3
  
-- **Used for:** understanding second moments, residual connections and effective depth, checked
-  against the lecture slides and NB1/NB2; drafting explanations; guidance on plotting code for NB3.
-- **Output corrected:** the first AI-generated draft asked Prediction 1 both before and after the
-  figure in Section 3, which made the teaching sequence confusing. The repeated question was removed
-  and a single prediction kept, after the figure.
-- **How effective it was:** useful for understanding the mathematical concepts, but some
-  suggestions needed correction. After the code was tested and modified, NB3 ran successfully in
-  QUICK mode. **[To fill: which other suggestions were wrong, and how you noticed.]**
- 
+- **Used for:** Assisting with the teaching structure of NB3, refining exercises and prediction questions, and providing guidance on plotting the experimental results from NB1/NB2. AI was also used to help identify coding issues and improve the clarity of the notebook.
+- **Output corrected:** The first AI-generated draft asked Prediction 1 both before and after the figure in Section 3, making the teaching sequence confusing. I removed the repeated question and kept a single prediction after the figure. Another code suggestion referenced `ResMLP` without defining it in NB3, causing a `NameError`. I identified this when running the notebook and corrected it by reusing the model and helper functions from NB1.
+- **How effective it was:** ChatGPT was helpful in organising the teaching material and making the exercises and figures easier to follow. It provided useful suggestions for presenting the experimental findings from NB1/NB2, although not all suggestions were suitable for the final notebook. The final content was reviewed for consistency with the project results, and NB3 was tested successfully in QUICK mode.
  
