@@ -83,9 +83,12 @@ the lab machine for the GPU replication. Our group established clear rules for A
   losses that the cells report against `results/`.
 - **How effective it was:** It helped narrow down the MPS calibration bug and flag wording that overstated what the calibration guarantees. The proposed fix did not work on MPS, so I revised it and verified the final implementation myself.
  
-### Peijun Gu (B) — [To fill]
+### Peijun Gu (B) — OpenAI Codex — 22 November–3 December 2026 — NB1 baseline and NB2 integration
 
-**[To fill]**
+- **Used For** — I used Codex to help diagnose notebook errors while setting up the shared training pipeline and running the 32-block baseline in NB1. I also asked it to check the wording and grammar of my results summaries and compare the NB2 §3 text with the saved output table.
+- **What AI did** — Codex interpreted the tracebacks for `init_weights` and `calibrate`, explained which definitions the training call depended on, and suggested an initialisation code snippet and an order for rerunning the cells. During the NB2 review, it pointed out three discrepancies between the written summary and the output table and suggested revised wording.
+- **How it was checked** — I applied the notebook edits and ran a short training check with two blocks, one epoch and 256 training examples. The run completed without divergence and returned one training-loss value. I then ran the three final baseline seeds and checked their saved training losses and test accuracies. For NB2 §3, I checked the revised text against the saved table and updated the maximum calibration deviation to `1.87e-6`, the held-out forward ratio range to `0.9687–1.0055`, and the backward per-block factor range to `0.9910–1.0122`.
+- **How effective it was** — The troubleshooting advice helped me locate the missing definitions and get the short training run working. The wording review helped me catch stale numbers in NB2 §3. I made that correction in a single Markdown cell using the existing output table.
  
 ### Jiaming Li (C) — DeepSeek V41 Flash — 24 November 2026, stage 1
  
