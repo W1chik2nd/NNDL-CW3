@@ -1,0 +1,36 @@
+{
+ "width": 256,
+ "depth": 16,
+ "alpha": 0.0,
+ "lr": 0.03,
+ "seed": 6,
+ "epochs": 12,
+ "schedule": "cosine",
+ "train_loss": [
+  1.423315830078125,
+  2.100446015625
+ ],
+ "val_loss": [
+  1.436328515625,
+  2.0986901611328124
+ ],
+ "train_acc": [
+  0.29654,
+  0.10002
+ ],
+ "val_acc": [
+  0.298,
+  0.0999
+ ],
+ "final_train_loss": null,
+ "diverged": true,
+ "seconds": 10.277805473997432,
+ "protocol_sha256": "fb5eb99c45e4a6694450ddfcc4d6a85ff0dd6a744e1a31a7dd6ede69b7baa3c0",
+ "_meta": {
+  "saved_at": "2026-12-03 11:23:50",
+  "git_commit": "c93f433",
+  "torch": "2.14.1+cu130",
+  "device": "cuda",
+  "tag": "v2_tune"
+ }
+}

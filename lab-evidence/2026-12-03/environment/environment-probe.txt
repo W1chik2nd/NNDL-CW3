@@ -1,0 +1,77 @@
+2026-12-03T03:45:08+00:00
+feng-linux-07.leeds.ac.uk
+NAME="Red Hat Enterprise Linux"
+VERSION="9.8 (Plow)"
+ID="rhel"
+ID_LIKE="fedora"
+VERSION_ID="9.8"
+PLATFORM_ID="platform:el9"
+PRETTY_NAME="Red Hat Enterprise Linux 9.8 (Plow)"
+ANSI_COLOR="0;31"
+LOGO="fedora-logo-icon"
+CPE_NAME="cpe:/o:redhat:enterprise_linux:9::baseos"
+HOME_URL="https://www.redhat.com/"
+DOCUMENTATION_URL="https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/9"
+BUG_REPORT_URL="https://issues.redhat.com/"
+
+REDHAT_BUGZILLA_PRODUCT="Red Hat Enterprise Linux 9"
+REDHAT_BUGZILLA_PRODUCT_VERSION=9.8
+REDHAT_SUPPORT_PRODUCT="Red Hat Enterprise Linux"
+REDHAT_SUPPORT_PRODUCT_VERSION="9.8"
+Linux 5.14.0-687.64.1.el9_8.x86_64 x86_64 GNU/Linux
+Architecture:                            x86_64
+CPU op-mode(s):                          32-bit, 64-bit
+Address sizes:                           46 bits physical, 48 bits virtual
+Byte Order:                              Little Endian
+CPU(s):                                  48
+On-line CPU(s) list:                     0-47
+Vendor ID:                               GenuineIntel
+Model name:                              Intel(R) Xeon(R) Silver 4214 CPU @ 2.20GHz
+CPU family:                              6
+Model:                                   85
+Thread(s) per core:                      2
+Core(s) per socket:                      12
+Socket(s):                               2
+Stepping:                                7
+CPU(s) scaling MHz:                      81%
+CPU max MHz:                             3200.0000
+CPU min MHz:                             1000.0000
+BogoMIPS:                                4400.00
+Flags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid dca sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault epb cat_l3 cdp_l3 intel_ppin ssbd mba ibrs ibpb stibp ibrs_enhanced tpr_shadow flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid cqm mpx rdt_a avx512f avx512dq rdseed adx smap clflushopt clwb intel_pt avx512cd avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local dtherm ida arat pln pts vnmi pku ospke avx512_vnni md_clear flush_l1d arch_capabilities
+Virtualization:                          VT-x
+L1d cache:                               768 KiB (24 instances)
+L1i cache:                               768 KiB (24 instances)
+L2 cache:                                24 MiB (24 instances)
+L3 cache:                                33 MiB (2 instances)
+NUMA node(s):                            2
+               total        used        free      shared  buff/cache   available
+Mem:           376Gi       5.9Gi       365Gi        16Mi       7.5Gi       370Gi
+Swap:          4.0Gi       155Mi       3.8Gi
+Filesystem                                      Size  Used Avail Use% Mounted on
+eufs003.leeds.ac.uk:/EUFS003_student_lnxhome01  6.4T  5.7T  716G  90% /uolstore/home/student_lnxhome01
+/dev/mapper/myvg-rootvol                         40G   21G   20G  52% /
+/usr/sbin/lspci
+03:00.0 VGA compatible controller: Matrox Electronics Systems Ltd. Integrated Matrox G200eW3 Graphics Controller (rev 04)
+/usr/bin/python3
+Python 3.9.25
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+ModuleNotFoundError: No module named 'torch'
+function
+cuda/
+cuda/11.8.0
+anaconda/
+anaconda/mfrg3-2.17
+anaconda3/
+anaconda3/2024.06
+condaenv/dl2026/
+condaenv/dl2026/2026-01-28
+condaenv/dl2026/2026-11-03
+condaenv/lifd-do-2025-01-27
+condaenv/pybeast-2025-02
+condaenv/unet-2024-10-07
+cuda/
+cuda/12.6.1
+pytorch/
+pytorch/2.5.1
+/uolstore/home/users/fy23wc/cw3-lab-runs/run-IVQnzbfD

@@ -1,0 +1,16 @@
+10.11.78.14     feng-glinux-02.leeds.ac.uk
+feng-glinux-02.leeds.ac.uk
+GPU 0: Quadro RTX 6000 (UUID: GPU-b4980e93-7f3b-af10-7428-3a3fbfedcf1a)
+----------------------------------------------------------------------------
+   /uollinapps/v2/current/soc/other/condaenv/dl2026/2026-11-03.lua:
+----------------------------------------------------------------------------
+whatis("Name : condaenv")
+whatis("Version : dl2026")
+whatis("Short description : Conda environment for Deep Learning 2026")
+help([[Name   : condaenv]])
+help([[Version: dl2026]])
+]])
+help([[condaenv]])
+depends_on("miniforge3")
+prepend_path{"PATH","/uollinapps/v2/24-25/soc/install/condaenv/dl2026/2026-11-03/bin",delim=":"}
+
